@@ -1,0 +1,32 @@
+name: Build & Publish Theme Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate PHP syntax
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Build clean WordPress theme ZIP
+        run: |
+          mkdir -p /tmp/build/mw-invoice-blog
+          rsync -av --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='README.md' --exclude='*.zip' ./ /tmp/build/mw-invoice-blog/
+          cd /tmp/build && zip -r "${GITHUB_WORKSPACE}/mw-invoice-blog.zip" mw-invoice-blog
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: mw-invoice-blog.zip
+          generate_release_notes: true
