@@ -55,7 +55,6 @@ defined( 'ABSPATH' ) || exit;
 				?>
 				<ul class="mwib-menu-list">
 					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'Semua Artikel', 'mw-invoice-blog' ); ?></a></li>
-					<li><a class="mwib-nav-app-btn" href="<?php echo esc_url( mwib_parent_url() ); ?>"><?php esc_html_e( 'Aplikasi', 'mw-invoice-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/kalkulator-ppn-pph/' ) ); ?>"><?php esc_html_e( 'Kalkulator Pajak', 'mw-invoice-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/generator-invoice-gratis/' ) ); ?>"><?php esc_html_e( 'Generator Invoice', 'mw-invoice-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/contoh-kwitansi/' ) ); ?>"><?php esc_html_e( 'Contoh Kwitansi', 'mw-invoice-blog' ); ?></a></li>
@@ -99,7 +98,6 @@ defined( 'ABSPATH' ) || exit;
 				?>
 				<ul class="mwib-mobile-list">
 					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Semua Artikel', 'mw-invoice-blog' ); ?></a></li>
-					<li><a class="mwib-nav-app-btn mwib-nav-app-btn--mobile" href="<?php echo esc_url( mwib_parent_url() ); ?>"><?php esc_html_e( 'Aplikasi MW Invoice', 'mw-invoice-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/kalkulator-ppn-pph/' ) ); ?>"><?php esc_html_e( 'Kalkulator PPN/PPh', 'mw-invoice-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/generator-invoice-gratis/' ) ); ?>"><?php esc_html_e( 'Generator Invoice Gratis', 'mw-invoice-blog' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/contoh-kwitansi/' ) ); ?>"><?php esc_html_e( 'Contoh Kwitansi', 'mw-invoice-blog' ); ?></a></li>
