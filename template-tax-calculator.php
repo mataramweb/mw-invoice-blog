@@ -28,6 +28,7 @@ get_header();
 		<div class="mwib-wrap">
 			<?php echo mwib_render_tools_nav( 'tax' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php echo mwib_render_tax_calculator(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo mwib_render_smart_upgrade_cta( 'tax' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 			<?php
 			while ( have_posts() ) :

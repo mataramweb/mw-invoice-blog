@@ -82,4 +82,26 @@
       }
     });
   });
+
+  // Lightweight CTA & tool conversion event tracker (WP REST + GA4/Plausible)
+  window.mwibTrack = function (eventKey) {
+    if (!eventKey) return;
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', eventKey, { event_category: 'mw_blog_tools' });
+      if (typeof window.plausible === 'function') window.plausible(eventKey);
+      if (window.MWIB_TRACK_URL) {
+        var body = JSON.stringify({ event: eventKey });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(window.MWIB_TRACK_URL, new Blob([body], { type: 'application/json' }));
+        } else {
+          fetch(window.MWIB_TRACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+        }
+      }
+    } catch (e) {}
+  };
+
+  document.addEventListener('click', function (e) {
+    var target = e.target && e.target.closest ? e.target.closest('[data-mwib-track]') : null;
+    if (target) window.mwibTrack(target.getAttribute('data-mwib-track'));
+  });
 })();

@@ -70,7 +70,7 @@ defined( 'ABSPATH' ) || exit;
 				<?php echo mwib_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</button>
 			<a class="mwib-btn mwib-btn-ghost mwib-hide-sm" href="<?php echo esc_url( mwib_parent_url( 'login' ) ); ?>"><?php esc_html_e( 'Masuk', 'mw-invoice-blog' ); ?></a>
-			<a class="mwib-btn mwib-btn-white mwib-hide-sm" href="<?php echo esc_url( mwib_parent_url( 'register' ) ); ?>"><?php esc_html_e( 'Daftar gratis', 'mw-invoice-blog' ); ?></a>
+			<a class="mwib-btn mwib-btn-white mwib-hide-sm" href="<?php echo esc_url( mwib_register_utm_url( 'blog_header' ) ); ?>" data-mwib-track="cta_header"><?php esc_html_e( 'Daftar gratis', 'mw-invoice-blog' ); ?></a>
 			<button type="button" class="mwib-icon-btn mwib-mobile-toggle" id="mwib-menu-toggle" aria-expanded="false" aria-controls="mwib-mobile-drawer" aria-label="<?php esc_attr_e( 'Buka menu', 'mw-invoice-blog' ); ?>">
 				<?php echo mwib_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</button>

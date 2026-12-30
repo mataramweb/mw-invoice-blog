@@ -28,6 +28,7 @@ get_header();
 		<div class="mwib-wrap">
 			<?php echo mwib_render_tools_nav( 'receipt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php echo mwib_render_receipt_generator(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo mwib_render_smart_upgrade_cta( 'receipt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 			<?php
 			while ( have_posts() ) :

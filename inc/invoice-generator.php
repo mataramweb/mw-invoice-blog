@@ -317,12 +317,12 @@ function mwib_render_invoice_generator(): string {
 					</div>
 
 					<div class="mwib-gen-actions-bar">
-						<button type="button" class="mwib-btn mwib-btn-primary mwib-btn-block" id="mwib-btn-print-2">
+						<button type="button" class="mwib-btn mwib-btn-primary mwib-btn-block" id="mwib-btn-print-2" data-mwib-track="invoice_print">
 							<?php esc_html_e( 'Cetak / Unduh PDF (A4)', 'mw-invoice-blog' ); ?>
 						</button>
 						<div class="mwib-gen-actions-row">
-							<a class="mwib-btn mwib-btn-outline" id="mwib-btn-wa" href="#" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Kirim via WhatsApp', 'mw-invoice-blog' ); ?></a>
-							<a class="mwib-btn mwib-btn-outline" href="<?php echo esc_url( $reg_url ); ?>"><?php esc_html_e( 'Simpan di MW Invoice Gratis →', 'mw-invoice-blog' ); ?></a>
+							<a class="mwib-btn mwib-btn-outline" id="mwib-btn-wa" href="#" target="_blank" rel="noopener noreferrer" data-mwib-track="invoice_wa"><?php esc_html_e( 'Kirim via WhatsApp', 'mw-invoice-blog' ); ?></a>
+							<a class="mwib-btn mwib-btn-outline" href="<?php echo esc_url( mwib_register_utm_url( 'generator_invoice' ) ); ?>" data-mwib-track="cta_invoice"><?php esc_html_e( 'Simpan di MW Invoice Gratis →', 'mw-invoice-blog' ); ?></a>
 						</div>
 					</div>
 				</div>

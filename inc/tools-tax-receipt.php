@@ -109,7 +109,7 @@ function mwib_render_tax_calculator(): string {
 				<section class="mwib-gen-card mwib-tax-result-card">
 					<div class="mwib-gen-card-head">
 						<h2 class="mwib-gen-card-title"><?php esc_html_e( 'Hasil Perhitungan Pajak', 'mw-invoice-blog' ); ?></h2>
-						<button type="button" class="mwib-btn mwib-btn-outline mwib-btn-xs" id="mwt-btn-copy"><?php esc_html_e( 'Salin Ringkasan', 'mw-invoice-blog' ); ?></button>
+						<button type="button" class="mwib-btn mwib-btn-outline mwib-btn-xs" id="mwt-btn-copy" data-mwib-track="tax_copy"><?php esc_html_e( 'Salin Ringkasan', 'mw-invoice-blog' ); ?></button>
 					</div>
 
 					<div class="mwib-paper-totals" id="mwt-summary"></div>
@@ -120,11 +120,11 @@ function mwib_render_tax_calculator(): string {
 					</div>
 
 					<div class="mwib-gen-actions-bar" style="margin-top:16px">
-						<a class="mwib-btn mwib-btn-primary mwib-btn-block" href="<?php echo esc_url( $reg_url ); ?>">
+						<a class="mwib-btn mwib-btn-primary mwib-btn-block" href="<?php echo esc_url( mwib_register_utm_url( 'kalkulator_pajak' ) ); ?>" data-mwib-track="cta_tax">
 							<?php esc_html_e( 'Jadikan Invoice PDF & Kirim WA Gratis di MW Invoice →', 'mw-invoice-blog' ); ?>
 						</a>
 						<div class="mwib-gen-actions-row">
-							<a class="mwib-btn mwib-btn-outline" id="mwt-btn-wa" href="#" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Kirim Hasil via WhatsApp', 'mw-invoice-blog' ); ?></a>
+							<a class="mwib-btn mwib-btn-outline" id="mwt-btn-wa" href="#" target="_blank" rel="noopener noreferrer" data-mwib-track="tax_wa"><?php esc_html_e( 'Kirim Hasil via WhatsApp', 'mw-invoice-blog' ); ?></a>
 							<a class="mwib-btn mwib-btn-outline" href="<?php echo esc_url( home_url( '/generator-invoice-gratis/' ) ); ?>"><?php esc_html_e( 'Buka Generator Invoice', 'mw-invoice-blog' ); ?></a>
 						</div>
 					</div>
@@ -315,10 +315,10 @@ function mwib_render_receipt_generator(): string {
 					</div>
 
 					<div class="mwib-gen-actions-bar">
-						<button type="button" class="mwib-btn mwib-btn-primary mwib-btn-block" id="mwr-btn-print-2"><?php esc_html_e( 'Cetak / Unduh Kwitansi PDF', 'mw-invoice-blog' ); ?></button>
+						<button type="button" class="mwib-btn mwib-btn-primary mwib-btn-block" id="mwr-btn-print-2" data-mwib-track="receipt_print"><?php esc_html_e( 'Cetak / Unduh Kwitansi PDF', 'mw-invoice-blog' ); ?></button>
 						<div class="mwib-gen-actions-row">
-							<a class="mwib-btn mwib-btn-outline" id="mwr-btn-wa" href="#" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Kirim via WhatsApp', 'mw-invoice-blog' ); ?></a>
-							<a class="mwib-btn mwib-btn-outline" href="<?php echo esc_url( $reg_url ); ?>"><?php esc_html_e( 'Kelola di MW Invoice Gratis →', 'mw-invoice-blog' ); ?></a>
+							<a class="mwib-btn mwib-btn-outline" id="mwr-btn-wa" href="#" target="_blank" rel="noopener noreferrer" data-mwib-track="receipt_wa"><?php esc_html_e( 'Kirim via WhatsApp', 'mw-invoice-blog' ); ?></a>
+							<a class="mwib-btn mwib-btn-outline" href="<?php echo esc_url( mwib_register_utm_url( 'generator_kwitansi' ) ); ?>" data-mwib-track="cta_receipt"><?php esc_html_e( 'Kelola di MW Invoice Gratis →', 'mw-invoice-blog' ); ?></a>
 						</div>
 					</div>
 				</div>

@@ -19,7 +19,7 @@ $cta_desc  = (string) get_theme_mod( 'mwib_cta_desc', 'Gunakan MW Invoice gratis
 				<p><?php echo esc_html( $cta_desc ); ?></p>
 			</div>
 			<div class="mwib-cta-actions">
-				<a class="mwib-btn mwib-btn-white mwib-btn-lg" href="<?php echo esc_url( mwib_parent_url( 'register' ) ); ?>">
+				<a class="mwib-btn mwib-btn-white mwib-btn-lg" href="<?php echo esc_url( mwib_register_utm_url( 'blog_footer' ) ); ?>" data-mwib-track="cta_footer">
 					<?php esc_html_e( 'Daftar gratis sekarang', 'mw-invoice-blog' ); ?>
 					<?php echo mwib_icon( 'arrow-r' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</a>

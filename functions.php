@@ -180,6 +180,7 @@ add_filter( 'wp_handle_upload_prefilter', 'mwib_harden_wp_upload' );
 require_once MWIB_DIR . '/inc/helpers.php';
 require_once MWIB_DIR . '/inc/seo.php';
 require_once MWIB_DIR . '/inc/customizer.php';
+require_once MWIB_DIR . '/inc/analytics.php';
 require_once MWIB_DIR . '/inc/invoice-generator.php';
 require_once MWIB_DIR . '/inc/tools-tax-receipt.php';
 require_once MWIB_DIR . '/inc/class-github-updater.php';
