@@ -126,12 +126,6 @@ get_header();
 						</p>
 					</div>
 				</section>
-
-				<?php
-				if ( comments_open() || get_comments_number() ) :
-					comments_template();
-				endif;
-				?>
 			</article>
 
 			<?php get_sidebar(); ?>

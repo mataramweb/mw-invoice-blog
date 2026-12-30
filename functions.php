@@ -106,10 +106,6 @@ function mwib_enqueue_assets(): void {
 		)
 	);
 
-	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-		wp_enqueue_script( 'comment-reply' );
-	}
-
 	// Dequeue unused block styles on dedicated tool templates for faster FCP/LCP.
 	if ( is_page_template( array( 'template-invoice-generator.php', 'template-tax-calculator.php', 'template-receipt-generator.php' ) ) ) {
 		wp_dequeue_style( 'wp-block-library' );
@@ -180,6 +176,7 @@ add_filter( 'wp_handle_upload_prefilter', 'mwib_harden_wp_upload' );
 require_once MWIB_DIR . '/inc/helpers.php';
 require_once MWIB_DIR . '/inc/seo.php';
 require_once MWIB_DIR . '/inc/customizer.php';
+require_once MWIB_DIR . '/inc/custom-avatar.php';
 require_once MWIB_DIR . '/inc/analytics.php';
 require_once MWIB_DIR . '/inc/invoice-generator.php';
 require_once MWIB_DIR . '/inc/tools-tax-receipt.php';
