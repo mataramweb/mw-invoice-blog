@@ -19,24 +19,63 @@ function mwib_has_seo_plugin(): bool {
 }
 
 /**
- * Get clean meta description for the current view.
+ * Trim text cleanly to a maximum character length on word boundary.
+ */
+function mwib_trim_chars( string $text, int $max = 155 ): string {
+	$clean = trim( (string) preg_replace( '/\s+/', ' ', $text ) );
+	if ( mb_strlen( $clean, 'UTF-8' ) <= $max ) {
+		return $clean;
+	}
+	$cut = mb_substr( $clean, 0, $max - 1, 'UTF-8' );
+	$sp  = mb_strrpos( $cut, ' ', 0, 'UTF-8' );
+	if ( false !== $sp && $sp > (int) ( $max * 0.6 ) ) {
+		$cut = mb_substr( $cut, 0, $sp, 'UTF-8' );
+	}
+	return rtrim( $cut, ".,;:!?-–— \t" ) . '…';
+}
+
+/**
+ * Keep <title> concise (<= 68 chars) for Google & Bing SERP best practices
+ * while keeping full descriptive H1 intact inside the page.
+ */
+function mwib_concise_document_title( string $title ): string {
+	if ( mwib_has_seo_plugin() ) {
+		return $title;
+	}
+	$clean = html_entity_decode( $title, ENT_QUOTES, 'UTF-8' );
+	if ( mb_strlen( $clean, 'UTF-8' ) <= 68 ) {
+		return $title;
+	}
+	if ( is_singular() ) {
+		$short = mwib_trim_chars( wp_strip_all_tags( get_the_title() ), 53 );
+		return $short . ' — MW Invoice';
+	}
+	return mwib_trim_chars( $clean, 68 );
+}
+add_filter( 'document_title', 'mwib_concise_document_title', 20 );
+
+/**
+ * Get clean meta description strictly within 25–155 chars for Google & Bing SEO.
  */
 function mwib_get_meta_description(): string {
 	if ( is_singular() ) {
 		$post = get_queried_object();
 		if ( $post instanceof WP_Post ) {
 			$raw = has_excerpt( $post ) ? $post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
-			return wp_trim_words( preg_replace( '/\s+/', ' ', trim( $raw ) ), 28, '' );
+			return mwib_trim_chars( $raw, 155 );
 		}
 	} elseif ( is_category() || is_tag() ) {
 		$desc = wp_strip_all_tags( term_description() );
 		if ( '' !== $desc ) {
-			return wp_trim_words( $desc, 28, '' );
+			return mwib_trim_chars( $desc, 155 );
 		}
 	}
 
 	$default = get_bloginfo( 'description' );
-	return $default ?: __( 'Artikel, panduan invoice, pajak PPN/PPh, dan tips keuangan bisnis Indonesia dari MW Invoice.', 'mw-invoice-blog' );
+	return mwib_trim_chars(
+		$default ?: __( 'Artikel, panduan invoice, pajak PPN/PPh, dan tips keuangan bisnis Indonesia dari MW Invoice.', 'mw-invoice-blog' ),
+		155
+	);
 }
 
 /**

@@ -65,6 +65,7 @@ get_header();
 								'loading'       => 'eager',
 								'fetchpriority' => 'high',
 								'decoding'      => 'async',
+								'alt'           => get_the_title(),
 							)
 						);
 						$caption = get_the_post_thumbnail_caption();

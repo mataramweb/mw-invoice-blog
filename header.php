@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
 					<span class="mwib-brand-mark">
-						<img src="<?php echo esc_url( MWIB_URI . '/assets/img/mwsymbol.png' ); ?>" alt="" width="24" height="24" decoding="async">
+						<img src="<?php echo esc_url( MWIB_URI . '/assets/img/mwsymbol.png' ); ?>" alt="Logo MW Invoice" width="24" height="24" decoding="async">
 					</span>
 					<span class="mwib-brand-text">MW Invoice</span>
 				<?php endif; ?>
