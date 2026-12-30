@@ -79,5 +79,6 @@ add_action( 'init', 'mwib_serve_llms_txt', 1 );
 function mwib_agentic_head_links(): void {
 	echo '<link rel="alternate" type="text/markdown" title="MW Invoice LLMs.txt" href="' . esc_url( mwib_parent_url( 'llms.txt' ) ) . '">' . "\n";
 	echo '<link rel="alternate" type="text/markdown" title="MW Invoice Blog LLMs.txt" href="' . esc_url( home_url( '/llms.txt' ) ) . '">' . "\n";
+	echo '<link rel="ard" type="application/json" href="' . esc_url( mwib_parent_url( '.well-known/ard.json' ) ) . '">' . "\n";
 }
 add_action( 'wp_head', 'mwib_agentic_head_links', 6 );
