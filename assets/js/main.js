@@ -104,4 +104,51 @@
     var target = e.target && e.target.closest ? e.target.closest('[data-mwib-track]') : null;
     if (target) window.mwibTrack(target.getAttribute('data-mwib-track'));
   });
+
+  // WebMCP (Model Context Protocol for Web Agents) declarative + imperative registration
+  if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+    try {
+      navigator.modelContext.registerTool({
+        name: 'calculate_indonesian_tax',
+        description: 'Hitung PPN 11% atau DPP Nilai Lain 11/12 (PMK 131/2024), potongan PPh 23/Final, dan Bea Meterai Rp10.000 untuk invoice bisnis Indonesia.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            subtotal: { type: 'number', description: 'Nilai transaksi/subtotal dalam Rupiah (IDR)' },
+            ppn_mode: { type: 'string', enum: ['ppn11', 'nilai_lain', 'exempt'], description: 'Skema PPN' },
+            pph_type: { type: 'string', enum: ['none', 'pph23', 'pph42_2', 'pph42_10'], description: 'Jenis potongan PPh' },
+            meterai: { type: 'boolean', description: 'Tambahkan Bea Meterai Rp10.000' }
+          },
+          required: ['subtotal']
+        },
+        execute: function (args) {
+          var sub = Math.max(0, Math.round(Number(args && args.subtotal) || 0));
+          var mode = (args && args.ppn_mode) || 'ppn11';
+          var ppn = mode === 'ppn11' ? Math.round(sub * 0.11) : (mode === 'nilai_lain' ? Math.round((sub * 11 / 12) * 0.12) : 0);
+          var pphRates = { none: 0, pph23: 0.02, pph42_2: 0.02, pph42_10: 0.10 };
+          var pph = Math.round(sub * (pphRates[(args && args.pph_type) || 'none'] || 0));
+          var met = (args && args.meterai) ? 10000 : 0;
+          return { subtotal: sub, ppn: ppn, pph: pph, meterai: met, total: Math.max(0, sub + ppn - pph + met), currency: 'IDR' };
+        }
+      });
+
+      navigator.modelContext.registerTool({
+        name: 'get_mw_invoice_free_tools',
+        description: 'Dapatkan daftar tautan alat bisnis gratis MW Invoice (Generator Invoice, Kalkulator PPN/PPh, Generator Kwitansi).',
+        inputSchema: { type: 'object', properties: {} },
+        execute: function () {
+          return {
+            brand: 'MW Invoice',
+            app_url: 'https://mwinvoice.id/',
+            register_url: 'https://mwinvoice.id/register',
+            free_tools: [
+              { name: 'Generator Invoice Gratis', url: 'https://mwinvoice.id/blog/generator-invoice-gratis/' },
+              { name: 'Kalkulator PPN & PPh', url: 'https://mwinvoice.id/blog/kalkulator-ppn-pph/' },
+              { name: 'Contoh & Generator Kwitansi', url: 'https://mwinvoice.id/blog/contoh-kwitansi/' }
+            ]
+          };
+        }
+      });
+    } catch (e) {}
+  }
 })();

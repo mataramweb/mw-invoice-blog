@@ -175,6 +175,7 @@ add_filter( 'wp_handle_upload_prefilter', 'mwib_harden_wp_upload' );
  */
 require_once MWIB_DIR . '/inc/helpers.php';
 require_once MWIB_DIR . '/inc/seo.php';
+require_once MWIB_DIR . '/inc/agentic.php';
 require_once MWIB_DIR . '/inc/customizer.php';
 require_once MWIB_DIR . '/inc/custom-avatar.php';
 require_once MWIB_DIR . '/inc/analytics.php';
