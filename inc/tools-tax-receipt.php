@@ -91,6 +91,7 @@ function mwib_render_tax_calculator(): string {
 							<label for="mwt-pph"><?php esc_html_e( 'Pemotongan PPh', 'mw-invoice-blog' ); ?></label>
 							<select id="mwt-pph">
 								<option value="none"><?php esc_html_e( 'Tanpa Potongan PPh', 'mw-invoice-blog' ); ?></option>
+								<option value="pph_umkm"><?php esc_html_e( 'PPh Final UMKM PP 55/2022 (0,5%)', 'mw-invoice-blog' ); ?></option>
 								<option value="pph23" selected><?php esc_html_e( 'PPh 23 Jasa (2%)', 'mw-invoice-blog' ); ?></option>
 								<option value="pph42_2"><?php esc_html_e( 'PPh Final 4(2) Konstruksi (2%)', 'mw-invoice-blog' ); ?></option>
 								<option value="pph42_10"><?php esc_html_e( 'PPh Final 4(2) Sewa Tanah/Bangunan (10%)', 'mw-invoice-blog' ); ?></option>

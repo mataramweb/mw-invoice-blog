@@ -159,6 +159,7 @@
 
     var pphMap = {
       none: [0, 'Tanpa PPh'],
+      pph_umkm: [0.005, 'Potongan PPh Final UMKM 0,5% (PP 55/2022)'],
       pph23: [0.02, 'Potongan PPh 23 (2%)'],
       pph42_2: [0.02, 'Potongan PPh Final 4(2) Konstruksi (2%)'],
       pph42_10: [0.10, 'Potongan PPh Final 4(2) Sewa (10%)'],

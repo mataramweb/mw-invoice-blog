@@ -116,7 +116,7 @@
           properties: {
             subtotal: { type: 'number', description: 'Nilai transaksi/subtotal dalam Rupiah (IDR)' },
             ppn_mode: { type: 'string', enum: ['ppn11', 'nilai_lain', 'exempt'], description: 'Skema PPN' },
-            pph_type: { type: 'string', enum: ['none', 'pph23', 'pph42_2', 'pph42_10'], description: 'Jenis potongan PPh' },
+            pph_type: { type: 'string', enum: ['none', 'pph_umkm', 'pph23', 'pph42_2', 'pph42_10'], description: 'Jenis potongan PPh' },
             meterai: { type: 'boolean', description: 'Tambahkan Bea Meterai Rp10.000' }
           },
           required: ['subtotal']
@@ -125,7 +125,7 @@
           var sub = Math.max(0, Math.round(Number(args && args.subtotal) || 0));
           var mode = (args && args.ppn_mode) || 'ppn11';
           var ppn = mode === 'ppn11' ? Math.round(sub * 0.11) : (mode === 'nilai_lain' ? Math.round((sub * 11 / 12) * 0.12) : 0);
-          var pphRates = { none: 0, pph23: 0.02, pph42_2: 0.02, pph42_10: 0.10 };
+          var pphRates = { none: 0, pph_umkm: 0.005, pph23: 0.02, pph42_2: 0.02, pph42_10: 0.10 };
           var pph = Math.round(sub * (pphRates[(args && args.pph_type) || 'none'] || 0));
           var met = (args && args.meterai) ? 10000 : 0;
           return { subtotal: sub, ppn: ppn, pph: pph, meterai: met, total: Math.max(0, sub + ppn - pph + met), currency: 'IDR' };
